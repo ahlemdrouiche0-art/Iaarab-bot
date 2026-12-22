@@ -2,7 +2,9 @@ import streamlit as st
 from google import genai
 
 st.title("مُعرِب")
-client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+if "client" not in st.session_state:
+    st.session_state.client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+client = st.session_state.client
 
 if "chat" not in st.session_state:
     st.session_state.chat = client.chats.create(
