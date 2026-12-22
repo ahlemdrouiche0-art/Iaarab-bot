@@ -20,5 +20,5 @@ if q := st.chat_input("اكتب جملة أو سؤالاً"):
     try:
         r = st.session_state.chat.send_message(q)
         st.chat_message("assistant").write(r.text)
-    except Exception:
-        st.error("حدث خطأ، حاول بعد قليل.")
+    except Exception as e:
+        st.error(str(e))
