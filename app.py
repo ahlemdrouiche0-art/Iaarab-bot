@@ -3,7 +3,9 @@ from google import genai
 
 st.title("مُعرِب")
 if "client" not in st.session_state:
-    st.session_state.client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+        st.session_state.client = genai.Client(
+        api_key=st.secrets["GEMINI_API_KEY"],
+        http_options={"api_version": "v1beta"})
 client = st.session_state.client
 
 if "chat" not in st.session_state:
